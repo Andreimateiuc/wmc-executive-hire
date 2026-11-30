@@ -62,6 +62,8 @@
 .quote-calc .qc-class-name{margin:0 0 4px;font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:600;color:var(--qc-gold);line-height:1.2}
 .quote-calc .qc-capacity{margin:0 0 4px;font-size:.82rem;color:var(--qc-txt)}
 .quote-calc .qc-examples{margin:0;font-size:.78rem;color:var(--qc-mut);line-height:1.4}
+.quote-calc .qc-extra-note{margin:6px 0 0;font-size:.78rem;color:var(--qc-mut);line-height:1.4}
+.quote-calc .qc-extra-note a{color:var(--qc-gold);font-weight:600}
 .quote-calc .qc-actions{flex:0 0 230px;display:flex;flex-direction:column;gap:8px;min-width:210px}
 .quote-calc .qc-btn-row{display:flex;flex-direction:column;gap:8px}
 .quote-calc .qc-btn{display:block;width:100%;padding:10px 12px;border:0;border-radius:9px;background:var(--qc-gold);color:#111;font-weight:700;font-size:.92rem;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit;line-height:1.3}
@@ -252,21 +254,21 @@
     var MIN_FARE=30;
     var RETURN_DISCOUNT=0.05;
     var WA_BASE="https://wa.me/447459417049";
-    var RATES={standard:{perMile:1.8},comfort:{perMile:2.2},executive:{perMile:2.2}};
+    var RATES={standard:{perMile:1.8},comfort:{perMile:2.2},executive:{perMile:2.5},vclass:{perMile:2.7}};
     var CLASSES=[
       {id:"standard",name:"Standard",examples:"e.g. Skoda Superb, Toyota Corolla Estate, Mercedes C-Class or similar",capacity:"Up to 4 passengers with luggage",icon:"saloon",waName:"Standard (e.g. Skoda Superb, Toyota Corolla Estate, Mercedes C-Class or similar)"},
       {id:"comfort",name:"Comfort",examples:"e.g. Mercedes E-Class, Tesla Model 3, Model Y or similar",capacity:"Up to 4 passengers with luggage",icon:"saloon",waName:"Comfort (e.g. Mercedes E-Class, Tesla Model 3, Model Y or similar)"},
       {id:"executive",name:"Executive",examples:"e.g. Mercedes S-Class, Tesla Model S or similar",capacity:"Up to 3 passengers with luggage",icon:"saloon",waName:"Executive (e.g. Mercedes S-Class, Tesla Model S or similar)"},
-      {id:"vclass",name:"Mercedes V-Class (up to 7 passengers)",examples:"",capacity:"Up to 7 passengers",icon:"mpv",whatsappOnly:true,waName:"Mercedes V-Class (up to 7 passengers)"}
+      {id:"vclass",name:"Mercedes V-Class",examples:"",capacity:"Up to 7 passengers with luggage",icon:"mpv",extraNote:true,waName:"Mercedes V-Class (up to 7 passengers)"}
     ];
-    // Fixed one-way airport fares from Northampton. Comfort uses the former Mercedes E-Class fares; Executive uses the former Mercedes S-Class fares. Mercedes V-Class is quoted on WhatsApp.
+    // Fixed one-way airport fares from Northampton. Comfort uses the former Mercedes E-Class fares.
     var AIRPORTS=[
-     {key:"heathrow",name:"Heathrow",re:/heathrow|\bLHR\b/i,lat:51.4700,lon:-0.4543,r:5,fares:{standard:135,comfort:150,executive:180}},
-     {key:"luton",name:"Luton",re:/luton\s+(international\s+)?airport|\bLTN\b/i,lat:51.8747,lon:-0.3683,r:2.5,fares:{standard:80,comfort:95,executive:115}},
-     {key:"birmingham",name:"Birmingham",re:/birmingham\s+(international\s+)?airport|\bBHX\b/i,lat:52.4539,lon:-1.7480,r:2.5,fares:{standard:90,comfort:105,executive:135}},
-     {key:"gatwick",name:"Gatwick",re:/gatwick|\bLGW\b/i,lat:51.1537,lon:-0.1821,r:4,fares:{standard:175,comfort:195,executive:250}},
-     {key:"stansted",name:"Stansted",re:/stansted\s+airport|\bSTN\b|stansted.*\bterminal\b/i,lat:51.8860,lon:0.2389,r:3,fares:{standard:135,comfort:150,executive:200}},
-     {key:"eastmidlands",name:"East Midlands",re:/east\s+midlands\s+airport|nottingham\s+east\s+midlands|\bEMA\b/i,lat:52.8311,lon:-1.3281,r:2.5,fares:{standard:90,comfort:105,executive:135}}
+     {key:"heathrow",name:"Heathrow",re:/heathrow|\bLHR\b/i,lat:51.4700,lon:-0.4543,r:5,fares:{standard:135,comfort:150,executive:205,vclass:225}},
+     {key:"luton",name:"Luton",re:/luton\s+(international\s+)?airport|\bLTN\b/i,lat:51.8747,lon:-0.3683,r:2.5,fares:{standard:80,comfort:95,executive:125,vclass:150}},
+     {key:"birmingham",name:"Birmingham",re:/birmingham\s+(international\s+)?airport|\bBHX\b/i,lat:52.4539,lon:-1.7480,r:2.5,fares:{standard:90,comfort:105,executive:145,vclass:155}},
+     {key:"gatwick",name:"Gatwick",re:/gatwick|\bLGW\b/i,lat:51.1537,lon:-0.1821,r:4,fares:{standard:175,comfort:195,executive:250,vclass:290}},
+     {key:"stansted",name:"Stansted",re:/stansted\s+airport|\bSTN\b|stansted.*\bterminal\b/i,lat:51.8860,lon:0.2389,r:3,fares:{standard:135,comfort:150,executive:200,vclass:260}},
+     {key:"eastmidlands",name:"East Midlands",re:/east\s+midlands\s+airport|nottingham\s+east\s+midlands|\bEMA\b/i,lat:52.8311,lon:-1.3281,r:2.5,fares:{standard:90,comfort:105,executive:150,vclass:180}}
     ];
     var NORTHAMPTON={lat:52.2405,lon:-0.9027,r:8};
     var ICON_SALOON='<svg class="qc-icon" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22v-5.2c0-1.1.5-2.1 1.4-2.8L18 9h17l8 5.2h6.2c1.3 0 2.3 1 2.3 2.3V22"/><path d="M8 22h5.2c1-3.5 3.8-5.5 7.3-5.5s6.3 2 7.3 5.5h9.2c1-3.5 3.8-5.5 7.3-5.5s6.3 2 7.3 5.5H56"/><path d="M18 9v5.4h17V9"/><circle cx="20.5" cy="22" r="3.3"/><circle cx="46.3" cy="22" r="3.3"/></svg>';
@@ -355,8 +357,8 @@
      function buildWaUrl(opts){
       var j=journeyBits();
       var lines,priceLine;
-      if(opts.vclass){
-        lines=["Hello, I'd like to enquire about the Mercedes V-Class (up to 7 passengers).","","Pickup: "+j.pickup,"Destination: "+j.dest,"Miles: "+j.miles];
+      if(opts.extraLuggage){
+        lines=["Hello, I'd like to enquire about the Mercedes V-Class for extra luggage or a larger group.","","Pickup: "+j.pickup,"Destination: "+j.dest,"Miles: "+j.miles];
       } else {
         lines=["Hello, I'd like to book a ride.","","Pickup: "+j.pickup,"Destination: "+j.dest,"Miles: "+j.miles,"Vehicle: "+opts.vehicleName,"Journey: "+opts.journey];
         if(opts.underMin)priceLine="Under 15 miles – please quote";
@@ -367,29 +369,30 @@
       return WA_BASE+"?text="+encodeURIComponent(lines.join("\n"));
      }
      function classQuote(cls){
-      if(cls.whatsappOnly)return {vclass:true};
       var fx=fixedAirportFare($("pickup").value,coords.pickup,$("dest").value,coords.dest,cls.id);
       return calcQuote($("miles").value,RATES[cls.id],false,cls.id,fx);
      }
      function renderCard(cls,r,underMin){
       var icon=cls.icon==="mpv"?ICON_MPV:ICON_SALOON;
       var examples=cls.examples?'<p class="qc-examples">'+esc(cls.examples)+'</p>':'';
+      var extra='';
+      if(cls.extraNote){
+        extra='<p class="qc-extra-note">Extra luggage or larger groups? Message us on <a href="'+buildWaUrl({extraLuggage:true})+'" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>';
+      }
       var actions;
-      if(cls.whatsappOnly){
-        actions='<div class="qc-actions qc-actions-vclass"><div class="qc-btn-row"><a class="qc-btn" href="'+buildWaUrl({vclass:true})+'" target="_blank" rel="noopener noreferrer">Get a quote on WhatsApp</a></div></div>';
-      } else if(underMin){
+      if(underMin){
         actions='<div class="qc-actions"><p class="qc-wa-price">Message us on WhatsApp for a price</p><div class="qc-btn-row"><a class="qc-btn" href="'+buildWaUrl({vehicleName:cls.waName,journey:"One-way",underMin:true})+'" target="_blank" rel="noopener noreferrer">One Way</a><a class="qc-btn qc-btn-return" href="'+buildWaUrl({vehicleName:cls.waName,journey:"Return",underMin:true})+'" target="_blank" rel="noopener noreferrer">Return</a></div></div>';
       } else {
         var oneHref=buildWaUrl({vehicleName:cls.waName,journey:"One-way",price:r.oneWay,fixed:r.fixed,airport:r.airport});
         var retHref=buildWaUrl({vehicleName:cls.waName,journey:"Return",price:r.returnTotal,was:r.returnWas,fixed:r.fixed,airport:r.airport});
         actions='<div class="qc-actions"><div class="qc-btn-row"><a class="qc-btn" href="'+oneHref+'" target="_blank" rel="noopener noreferrer">One Way '+gbp(r.oneWay)+'</a><a class="qc-btn qc-btn-return" href="'+retHref+'" target="_blank" rel="noopener noreferrer">Return '+gbp(r.returnTotal)+'</a></div><div class="qc-save-row"><span class="qc-was">'+gbp(r.returnWas)+'</span><span class="qc-save">Save '+gbp(r.save)+'</span></div></div>';
       }
-      return '<article class="qc-vehicle">'+icon+'<div class="qc-vehicle-info"><h3 class="qc-class-name">'+esc(cls.name)+'</h3><p class="qc-capacity">'+esc(cls.capacity)+'</p>'+examples+'</div>'+actions+'</article>';
+      return '<article class="qc-vehicle">'+icon+'<div class="qc-vehicle-info"><h3 class="qc-class-name">'+esc(cls.name)+'</h3><p class="qc-capacity">'+esc(cls.capacity)+'</p>'+examples+extra+'</div>'+actions+'</article>';
      }
      function render(){
       var results=$("results"),cards=$("cards"),err=$("err"),banner=$("returnBanner"),summary=$("resultsSummary");
       var pickup=$("pickup").value,dest=$("dest").value,milesVal=$("miles").value;
-      var priced=CLASSES.filter(function(c){return !c.whatsappOnly;});
+      var priced=CLASSES.slice();
       var quotes=priced.map(function(c){return {cls:c,r:classQuote(c)};});
       var anyFixed=quotes.some(function(q){return q.r.ok&&q.r.fixed;});
       var miles=parseMiles(milesVal);
@@ -415,7 +418,6 @@
         summary.textContent="Estimated prices for a "+miles.value+" mile journey.";
       }
       cards.innerHTML=CLASSES.map(function(cls){
-        if(cls.whatsappOnly)return renderCard(cls,null,false);
         var r=quotes.filter(function(q){return q.cls.id===cls.id;})[0].r;
         return renderCard(cls,r,underMin||r.underMin);
       }).join("");
