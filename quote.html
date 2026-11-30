@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Get a Quote | Journey Price Estimate | WMC Executive Private Hire Northampton</title>
-    <meta name="description" content="Get an estimated journey price from WMC Executive Private Hire for Standard, Tesla, Mercedes E/S-Class and Mercedes V-Class travel from Northampton, Northamptonshire, and across the UK.">
+    <meta name="description" content="Get an estimated journey price from WMC Executive Private Hire for Standard, Comfort and Executive travel from Northampton, Northamptonshire, and across the UK.">
     <link rel="canonical" href="https://wmcprivatehire.com/quote.html">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
@@ -16,7 +16,7 @@
     <meta property="og:locale" content="en_GB">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Get a Quote | Journey Price Estimate | WMC Executive Private Hire Northampton">
-    <meta property="og:description" content="Get an estimated journey price from WMC Executive Private Hire for Standard, Tesla, Mercedes E/S-Class and Mercedes V-Class travel from Northampton, Northamptonshire, and across the UK.">
+    <meta property="og:description" content="Get an estimated journey price from WMC Executive Private Hire for Standard, Comfort and Executive travel from Northampton, Northamptonshire, and across the UK.">
     <meta property="og:url" content="https://wmcprivatehire.com/quote.html">
     <meta property="og:image" content="https://wmcprivatehire.com/images/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -36,6 +36,10 @@
 .quote-calc h2{margin:0 0 12px;font-size:1.1rem;color:var(--qc-gold)}
 .quote-calc label{display:block;font-size:.85rem;color:var(--qc-mut);margin:12px 0 4px}
 .quote-calc input,.quote-calc select{width:100%;padding:11px 12px;border-radius:9px;border:1px solid #33333a;background:#0f0f12;color:var(--qc-txt);font-size:1rem}
+.quote-calc select{font-size:.95rem;text-overflow:ellipsis}
+@media(max-width:760px){.quote-calc select{font-size:.78rem;padding:10px 8px}}
+.quote-calc .vclass-note{font-size:.82rem;color:var(--qc-mut);margin:8px 0 0;line-height:1.45}
+.quote-calc .vclass-note a{color:var(--qc-gold);font-weight:600}
 .quote-calc input:focus,.quote-calc select:focus{outline:2px solid var(--qc-gold);border-color:transparent}
 .quote-calc .row{display:flex;gap:10px;align-items:center;margin-top:14px}
 .quote-calc .row input{width:auto}
@@ -123,12 +127,11 @@
     <div class="status" id="routeStatus" aria-live="polite"></div>
     <label for="cat">Vehicle category</label>
     <select id="cat">
-    <option value="standard">Standard – Skoda Superb, Toyota Corolla Estate, Mercedes C-Class</option>
-    <option value="tesla">Tesla – Model 3, Model S, Model Y</option>
-    <option value="mercedes">Mercedes E-Class (Comfort)</option>
-    <option value="mercedes_s">Mercedes S-Class (Executive)</option>
-    <option value="mpv">Mercedes V-Class – up to 7 passengers</option>
+    <option value="standard">Standard (e.g. Skoda Superb, Toyota Corolla Estate, Mercedes C-Class or similar)</option>
+    <option value="comfort">Comfort (e.g. Mercedes E-Class, Tesla Model 3, Model Y or similar)</option>
+    <option value="executive">Executive (e.g. Mercedes S-Class, Tesla Model S or similar)</option>
     </select>
+    <p class="vclass-note">Need up to 7 passengers? Message us on <a href="https://wa.me/447459417049?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20the%20Mercedes%20V-Class%20%28up%20to%207%20passengers%29." target="_blank" rel="noopener noreferrer">WhatsApp</a> for the Mercedes V-Class.</p>
     <div class="row"><input id="ret" type="checkbox"><label for="ret">Return journey (2 × one-way)</label></div>
     </section>
     <section class="card" aria-live="polite">
@@ -228,16 +231,16 @@
     var MIN_MILES=15;
     var MIN_FARE=30;
     var WA_BASE="https://wa.me/447459417049";
-    var RATES={standard:{perMile:1.8},tesla:{perMile:2},mercedes:{perMile:2.2},mercedes_s:{perMile:2.2}};
-    var NAMES={standard:"Standard",tesla:"Tesla",mercedes:"Mercedes E-Class",mercedes_s:"Mercedes S-Class",mpv:"Mercedes V-Class"};
-    // Fixed one-way airport fares from Northampton (same as prices.html). Tesla and V-Class have no fixed fare.
+    var RATES={standard:{perMile:1.8},comfort:{perMile:2.2},executive:{perMile:2.2}};
+    var NAMES={standard:"Standard (e.g. Skoda Superb, Toyota Corolla Estate, Mercedes C-Class or similar)",comfort:"Comfort (e.g. Mercedes E-Class, Tesla Model 3, Model Y or similar)",executive:"Executive (e.g. Mercedes S-Class, Tesla Model S or similar)"};
+    // Fixed one-way airport fares from Northampton. Comfort uses the former Mercedes E-Class fares; Executive uses the former Mercedes S-Class fares. Mercedes V-Class is quoted on WhatsApp.
     var AIRPORTS=[
-     {key:"heathrow",name:"Heathrow",re:/heathrow|\bLHR\b/i,lat:51.4700,lon:-0.4543,r:5,fares:{standard:135,mercedes:150,mercedes_s:180}},
-     {key:"luton",name:"Luton",re:/luton\s+(international\s+)?airport|\bLTN\b/i,lat:51.8747,lon:-0.3683,r:2.5,fares:{standard:80,mercedes:95,mercedes_s:115}},
-     {key:"birmingham",name:"Birmingham",re:/birmingham\s+(international\s+)?airport|\bBHX\b/i,lat:52.4539,lon:-1.7480,r:2.5,fares:{standard:90,mercedes:105,mercedes_s:135}},
-     {key:"gatwick",name:"Gatwick",re:/gatwick|\bLGW\b/i,lat:51.1537,lon:-0.1821,r:4,fares:{standard:175,mercedes:195,mercedes_s:250}},
-     {key:"stansted",name:"Stansted",re:/stansted\s+airport|\bSTN\b|stansted.*\bterminal\b/i,lat:51.8860,lon:0.2389,r:3,fares:{standard:135,mercedes:150,mercedes_s:200}},
-     {key:"eastmidlands",name:"East Midlands",re:/east\s+midlands\s+airport|nottingham\s+east\s+midlands|\bEMA\b/i,lat:52.8311,lon:-1.3281,r:2.5,fares:{standard:90,mercedes:105,mercedes_s:135}}
+     {key:"heathrow",name:"Heathrow",re:/heathrow|\bLHR\b/i,lat:51.4700,lon:-0.4543,r:5,fares:{standard:135,comfort:150,executive:180}},
+     {key:"luton",name:"Luton",re:/luton\s+(international\s+)?airport|\bLTN\b/i,lat:51.8747,lon:-0.3683,r:2.5,fares:{standard:80,comfort:95,executive:115}},
+     {key:"birmingham",name:"Birmingham",re:/birmingham\s+(international\s+)?airport|\bBHX\b/i,lat:52.4539,lon:-1.7480,r:2.5,fares:{standard:90,comfort:105,executive:135}},
+     {key:"gatwick",name:"Gatwick",re:/gatwick|\bLGW\b/i,lat:51.1537,lon:-0.1821,r:4,fares:{standard:175,comfort:195,executive:250}},
+     {key:"stansted",name:"Stansted",re:/stansted\s+airport|\bSTN\b|stansted.*\bterminal\b/i,lat:51.8860,lon:0.2389,r:3,fares:{standard:135,comfort:150,executive:200}},
+     {key:"eastmidlands",name:"East Midlands",re:/east\s+midlands\s+airport|nottingham\s+east\s+midlands|\bEMA\b/i,lat:52.8311,lon:-1.3281,r:2.5,fares:{standard:90,comfort:105,executive:135}}
     ];
     var NORTHAMPTON={lat:52.2405,lon:-0.9027,r:8};
     function kmBetween(a,b){var R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lon-a.lon)*t;
@@ -264,7 +267,7 @@
      var n=Number(s);if(!isFinite(n))return {ok:false,error:"Distance must be a number."};
      if(n<=0)return {ok:false,error:"Distance must be greater than 0."};if(n>1500)return {ok:false,error:"Distance looks too large for a UK journey."};
      return {ok:true,value:n};}
-    function calcQuote(miles,rate,isReturn,category,fixed){if(category==="mpv"){var mv=parseMiles(miles);return {ok:false,vclass:true,miles:mv.ok?mv.value:null,error:"vclass"};}
+    function calcQuote(miles,rate,isReturn,category,fixed){
      if(fixed&&fixed.fare>0){var fm=parseMiles(miles),fl=isReturn?2:1;
       return {ok:true,fixed:true,airport:fixed.airport,miles:fm.ok?fm.value:null,oneWay:fixed.fare,legs:fl,total:fixed.fare*fl};}
      var m=parseMiles(miles);if(!m.ok)return m;
@@ -308,23 +311,12 @@
       var vehicle=NAMES[$("cat").value];
       var journey=$("ret").checked?"Return":"One-way";
       var milesLine=$("miles").value.trim()||"(not entered)";
-      var priceLine=(r&&r.ok&&r.fixed)?"Fixed airport fare ("+r.airport+"): "+gbp(r.total):(r&&r.ok)?"Estimated price: "+gbp(r.total):(r&&r.vclass)?"Mercedes V-Class – please quote":(r&&r.underMin)?"Under 15 miles – please quote":"Estimate pending";
+      var priceLine=(r&&r.ok&&r.fixed)?"Fixed airport fare ("+r.airport+"): "+gbp(r.total):(r&&r.ok)?"Estimated price: "+gbp(r.total):(r&&r.underMin)?"Under 15 miles – please quote":"Estimate pending";
       var text="Hello, I'd like to book a ride.\n\nPickup: "+pickup+"\nDestination: "+dest+"\nMiles: "+milesLine+"\nVehicle: "+vehicle+"\nJourney: "+journey+"\n"+priceLine;
       return WA_BASE+"?text="+encodeURIComponent(text);
      }
      function render(){var k=$("cat").value,fx=fixedAirportFare($("pickup").value,coords.pickup,$("dest").value,coords.dest,k),r=calcQuote($("miles").value,RATES[k],$("ret").checked,k,fx),b=$("breakdown"),um=$("underMin"),umt=$("underMinText"),uml=$("underMinLink"),wa=$("waBook");
       um.style.display="none";
-      if(r.vclass){
-        $("price").textContent="—";
-        $("err").textContent="";
-        b.innerHTML="";
-        umt.textContent="For the Mercedes V-Class, please message us on WhatsApp for a quote: ";
-        uml.href=buildWaUrl(r);uml.textContent="+44 7459 417049";
-        um.style.display="block";
-        wa.href=buildWaUrl(r);
-        wa.setAttribute("aria-disabled","false");
-        return r;
-      }
       if(r.underMin){
         $("price").textContent="—";
         $("err").textContent="";
